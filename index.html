@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>A Moment for You</title>
+  <!-- Optimized for iPhone 13 Pro (390x844) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- Playfair Display for that elegant, personal feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --rose-pink: #eebcbd;
+      --blush-light: #fdf2f2;
+      --cream: #fffafb;
+      --ink-soft: #4a3b3c;
+      --accent: #d48c8e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--blush-light) 100%);
+      color: var(--ink-soft);
+      font-family: 'Playfair Display', serif;
+      overflow: hidden;
+      /* Prevents scrolling on mobile */
+    }
+
+    /* Falling Petals Style */
+    .petals-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      background: var(--rose-pink);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.6;
+      filter: blur(0.5px);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate(0, -10px) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.6;
+      }
+
+      90% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: translate(100px, 110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Main Content Styling */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 390px;
+      /* iPhone 13 Pro width */
+      padding: 40px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .message-box {
+      opacity: 0;
+      animation: fadeIn 2s ease-out forwards;
+      animation-delay: 0.5s;
+    }
+
+    p {
+      margin: 14px 0;
+      font-size: 1.15rem;
+      line-height: 1.6;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .highlight {
+      margin-top: 24px;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    /* Circular Rose Button with subtle drift */
+    .rose-button-wrapper {
+      margin-top: 40px;
+      position: relative;
+      animation: drift 5s ease-in-out infinite;
+      opacity: 0;
+      animation-fill-mode: both;
+      animation: fadeIn 2s ease-out forwards 1.5s, drift 5s ease-in-out infinite;
+    }
+
+    .rose-button {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: white;
+      border: none;
+      box-shadow: 0 8px 24px rgba(212, 140, 142, 0.2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      transition: transform 0.3s ease;
+      padding: 0;
+    }
+
+    .rose-button:active {
+      transform: scale(0.92);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 40px;
+      font-size: 0.9rem;
+      opacity: 0.6;
+      text-align: center;
+      width: 100%;
+      font-style: italic;
+      animation: fadeIn 3s ease-out forwards 2s;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes drift {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-8px) rotate(3deg);
+      }
+    }
+
+    /* Custom Alert Styling (Minimalistic) */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 250, 251, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 10;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .alert-box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .alert-box button {
+      margin-top: 20px;
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      font-family: 'Playfair Display', serif;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Petals -->
+  <div class="petals-container" id="petals"></div>
+
+  <main class="container">
+    <div class="message-box">
+      <p>Today reminded me of something small.</p>
+      <p>A simple rose.</p>
+      <p>Not perfect.<br>Not fancy.</p>
+      <p>Just something grown with care.</p>
+      <p>So I thought I’d make this —<br>just for you.</p>
+      <p class="highlight">No expectations.<br>Just a smile, hopefully.</p>
+    </div>
+
+    <div class="rose-button-wrapper">
+      <button class="rose-button" onclick="showFinalMessage()" aria-label="A gift for you">
+        🌹
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    Some things stay quietly special 🌹
+  </footer>
+
+  <!-- Custom Alert Overlay -->
+  <div class="overlay" id="overlay" onclick="closeAlert()">
+    <div class="alert-box">
+      <p>“That’s all for today.”</p>
+      <button onclick="closeAlert()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Create falling petals dynamically
+    function createPetals() {
+      const petalsContainer = document.getElementById('petals');
+      const count = 15;
+
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+
+        // Random sizes and positions
+        const size = Math.random() * 10 + 10;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 1.5}px`;
+        petal.style.left = `${Math.random() * 100}%`;
+
+        // Random animation duration and delay
+        const duration = Math.random() * 5 + 7;
+        const delay = Math.random() * 10;
+        petal.style.animationDuration = `${duration}s`;
+        petal.style.animationDelay = `-${delay}s`;
+
+        petalsContainer.appendChild(petal);
+      }
+    }
+
+    function showFinalMessage() {
+      document.getElementById('overlay').style.display = 'flex';
+    }
+
+    function closeAlert() {
+      document.getElementById('overlay').style.display = 'none';
+    }
+
+    // Initialize petals
+    createPetals();
+  </script>
+</body>
+
+</html>
